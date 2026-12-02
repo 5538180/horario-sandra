@@ -79,11 +79,10 @@ import java.time.LocalDate
 private enum class DisplayMode { DAY, WEEK }
 
 private val releaseChanges = listOf(
-    "Cada clase con apoyo muestra de forma independiente quién acompaña a Sandra.",
-    "Lucía Moya aparece los lunes y martes de 10:00 a 11:00 en Lengua.",
-    "María Carmen Noguera Cayuelas aparece en los demás tramos de Lengua con apoyo.",
-    "La indicación de apoyo se muestra tanto en la aplicación como en el widget.",
-    "La rotación de patio y biblioteca continúa ajustada al calendario del centro."
+    "Nueva pestaña de Sustituciones de Primaria. Importa el paquete privado de horarios para empezar.",
+    "Marca varios docentes e indica la ausencia de cada uno, todo el día o por horas.",
+    "Revisa las propuestas y las alternativas antes de confirmar.",
+    "Consulta los minutos de sustitución confirmados por docente, ese día y esa semana."
 )
 
 class MainActivity : ComponentActivity() {

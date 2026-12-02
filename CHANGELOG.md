@@ -2,6 +2,15 @@
 
 Este proyecto sigue el formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
+## [1.6.0] - 2026-12-02
+
+### Añadido
+
+- Pestaña de Sustituciones de Primaria con selección múltiple de docentes, ausencias de día completo o por horas y revisión paso a paso.
+- Propuestas por tramo con alternativas, consultas pendientes y confirmación de las coberturas.
+- Registro local con minutos confirmados por docente, por día y por semana.
+- Importación local del horario del equipo mediante un paquete privado.
+
 ## [1.5.8] - 2026-11-02
 
 ### Añadido

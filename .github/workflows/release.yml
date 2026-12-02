@@ -59,6 +59,16 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk Horario-Sandra.apk
           cp Horario-Sandra.apk "Horario-Sandra-v${{ steps.version.outputs.value }}.apk"
 
+      - name: Verificar la firma de actualización
+        run: |
+          set -o pipefail
+          # Certificado de la APK publicada en v1.5.8.
+          EXPECTED_SIGNER=96a941cfafcc9cb76082bd32705437a2526a2af7c9db11d8e240213010ceb411
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --print-certs Horario-Sandra.apk |
+            grep -Fx "Signer #1 certificate SHA-256 digest: $EXPECTED_SIGNER"
+
       - name: Crear publicación de GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
