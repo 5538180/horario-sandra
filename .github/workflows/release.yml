@@ -1,6 +1,7 @@
 name: Publicar APK
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -14,6 +15,7 @@ permissions:
 
 jobs:
   release:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
@@ -29,7 +31,7 @@ jobs:
       - name: Instalar Android 36
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -64,10 +66,15 @@ jobs:
           set -o pipefail
           # Certificado de la APK publicada en v1.5.8.
           EXPECTED_SIGNER=96a941cfafcc9cb76082bd32705437a2526a2af7c9db11d8e240213010ceb411
-          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
-          test -x "$APKSIGNER"
-          "$APKSIGNER" verify --print-certs Horario-Sandra.apk |
-            grep -Fx "Signer #1 certificate SHA-256 digest: $EXPECTED_SIGNER"
+          CERTIFICATES=$("$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs Horario-Sandra.apk)
+          printf '%s\n' "$CERTIFICATES"
+          ACTUAL_SIGNER=$(printf '%s\n' "$CERTIFICATES" |
+            sed -nE 's/^.*certificate SHA-256 digest:[[:space:]]*([[:xdigit:]]{64})[[:space:]]*$/\1/p' |
+            tr '[:upper:]' '[:lower:]' | sort -u)
+          if [ "$ACTUAL_SIGNER" != "$EXPECTED_SIGNER" ]; then
+            echo "::error::La huella de firma no coincide con la APK publicada en v1.5.8."
+            exit 1
+          fi
 
       - name: Crear publicación de GitHub Releases
         env:
