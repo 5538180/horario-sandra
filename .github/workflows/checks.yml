@@ -3,6 +3,8 @@ name: Comprobar aplicación
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [sustitucion_automatica]
 
 permissions:
   contents: read
