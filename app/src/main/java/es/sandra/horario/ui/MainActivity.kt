@@ -153,6 +153,13 @@ fun MainScreen() {
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text("HORARIO SANDRA", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            HorarioTabs(false, onSchedule = {}, onSubstitutions = {
+                context.startActivity(
+                    Intent(context, SubstitutionActivity::class.java)
+                        .putExtra(SubstitutionActivity.EXTRA_DATE, selectedDate.toString())
+                        .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                )
+            })
             Text("${DateUtils.dayName(selectedDate)} · ${DateUtils.formatDate(selectedDate)}")
             Text(
                 schedule.schoolDayEvent?.type?.label ?: schedule.courseStatus.label,

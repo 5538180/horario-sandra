@@ -20,6 +20,7 @@ Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para el flujo completo de pruebas y 
 - Turnos diarios de vespertino y atención a padres de 14:00 a 15:00, también en el widget y el calendario.
 - Exportación de la semana a Google Calendar.
 - Widget con cambio de día o semana, navegación y lista de tareas sincronizada.
+- Asistente de sustituciones de Primaria con revisión de alternativas y registro diario y semanal. [Uso e importación del horario](docs/sustituciones.md)
 
 ## Arquitectura
 
